@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataDash - Dashboard Météo</title>
+    <meta name="description" content="DataDash - Dashboard météo interactif">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="en-tete">
+        <div class="conteneur-header">
+            <a href="#" class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="2" x2="12" y2="4" />
+                    <line x1="12" y1="20" x2="12" y2="22" />
+                    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+                    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+                    <line x1="2" y1="12" x2="4" y2="12" />
+                    <line x1="20" y1="12" x2="22" y2="12" />
+                    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+                    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+                </svg>
+                <span>DataDash</span>
+            </a>
+            <span class="sous-titre">Météo</span>
+        </div>
+    </header>
+
+    <main class="tableau-bord">
+        <div class="widget pleine-largeur">
+            <div class="recherche-ville">
+                <div class="recherche-wrapper">
+                    <svg class="icone-recherche" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="inputVille" placeholder="Entrez une ville (ex: Paris, Brazzaville)">
+                </div>
+                <button id="btnRechercheVille">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    Chercher
+                </button>
+            </div>
+            <div class="historique-section">
+                <span class="historique-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    Recherches récentes :
+                </span>
+                <div class="tags-historique" id="tagsHistorique"></div>
+            </div>
+        </div>
+
+        <div class="widget temps-principal" id="widgetPrincipal">
+            <div class="meteo-info">
+                <div class="ville-titre" id="nomVille">Brazzaville</div>
+                <div class="temperature" id="temperature">--°C</div>
+                <div class="description" id="description">Chargement...</div>
+                <div class="details-meteo">
+                    <div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M12 2l4 4M12 2L8 6" />
+                        </svg>
+                        <span id="humidite">--</span>%
+                    </div>
+                    <div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2" />
+                        </svg>
+                        <span id="vent">--</span> km/h
+                    </div>
+                </div>
+            </div>
+            <div class="meteo-icone">
+                <img id="iconeMeteo" src="" alt="icône météo">
+            </div>
+        </div>
+
+        <div class="widget pleine-largeur" id="widgetPrevisions">
+            <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 2v4M12 22v-4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M22 12h-4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                </svg>
+                Prévisions 5 jours
+            </h3>
+            <div class="previsions" id="conteneurPrevisions">Chargement...</div>
+        </div>
+    </main>
+
+    <footer class="pied-page">
+        <div class="conteneur-footer">
+            <p>Projet d'apprentissage S10</p>
+            <p>Données météo par OpenWeatherMap</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
